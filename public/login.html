@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register – CampusResource</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">CampusResource <span>Booking Portal</span></a>
+      <div class="nav-links">
+        <a href="/">Resources</a>
+        <a href="/login.html" class="active">Login / Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="auth-wrapper">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin">Login</button>
+        <button class="tab-btn" id="tabRegister">Register</button>
+      </div>
+
+      <div id="alertBox" class="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@campus.edu" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Anchal Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">College Email</label>
+          <input type="email" id="regEmail" placeholder="you@campus.edu" required />
+        </div>
+        <div class="form-group">
+          <label for="regRole">Role</label>
+          <select id="regRole">
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regDepartment">Department</label>
+          <input type="text" id="regDepartment" placeholder="e.g., Computer Science" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password (min 6 chars)</label>
+          <input type="password" id="regPassword" minlength="6" placeholder="Create a password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    CampusResource &copy; 2026 &mdash; College Lab &amp; Seminar Hall Booking Portal
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

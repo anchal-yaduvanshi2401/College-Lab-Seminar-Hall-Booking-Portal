@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusResource – Viva Presentation</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg: #e2e8f0;
+      --surface: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
+      font-size: 0.9rem;
+    }
+    .toolbar button {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toolbar button:hover { background: rgba(255,255,255,0.3); }
+
+    .slide {
+      width: 100%;
+      max-width: 1080px;
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      padding: 2.75rem 3.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .slide-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .slide-num {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.5rem;
+      margin-top: 1rem;
+    }
+    ul {
+      padding-left: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 1.12rem;
+      line-height: 1.45;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--primary-light);
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .card p {
+      font-size: 0.98rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+    }
+    .badge-pass {
+      background: #dcfce7;
+      color: #166534;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .title-slide {
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+    .title-slide::before { display: none; }
+    .title-slide h1 { font-size: 2.35rem; margin-bottom: 0.5rem; }
+    .title-slide .subtitle { font-size: 1.15rem; opacity: 0.9; margin-bottom: 1.5rem; }
+    .title-box {
+      background: rgba(255,255,255,0.12);
+      padding: 1.1rem 1.75rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .placeholder {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      background: #f8fafc;
+    }
+    @media print {
+      @page { size: landscape; margin: 0.5cm; }
+      body { background: #fff; padding: 0; gap: 0; }
+      .toolbar { display: none; }
+      .slide {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        page-break-after: always;
+        break-after: page;
+        max-width: 100%;
+        height: 100vh;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>CampusResource</strong> Viva Deck (11 Slides)</span>
+    <button onclick="scrollSlide(-1)">&#8592; Prev</button>
+    <button onclick="scrollSlide(1)">Next &#8594;</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide title-slide">
+    <div>
+      <p style="font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;margin-bottom:0.5rem;">
+        B.Tech Mini Project Presentation &bull; Session 2026–27
+      </p>
+      <h1>CampusResource</h1>
+      <p class="subtitle">College Lab &amp; Seminar Hall Booking Portal</p>
+      <div class="title-box">
+        <strong>Submitted By:</strong> Anchal Kumari (Roll No.: 2502201530012) &bull; Shreya Gupta (Roll No.: 2502201530078)<br />
+        <strong>Degree &amp; Branch:</strong> Bachelor of Technology in Computer Science and Engineering (AIML)<br />
+        <strong>Supervisor:</strong> Mr. Vikas Patel, Senior Associate and Head Instructor &nbsp;|&nbsp; <strong>HOD:</strong> ____________________<br />
+        <strong>Institution:</strong> Hi-Tech Institute of Engineering and Technology, Ghaziabad (AKTU)
+      </div>
+      <p style="font-size:0.88rem;opacity:0.9;">
+        GitHub: https://github.com/anchal-yaduvanshi2401/College-Lab-Seminar-Hall-Booking-Portal
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM STATEMENT -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">Problem Statement &amp; Motivation</div>
+      <div class="slide-num">Slide 2 / 11</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Current Challenges</h3>
+          <ul>
+            <li>Manual paper registers and scattered spreadsheets</li>
+            <li>Frequent double bookings for the same lab or hall</li>
+            <li>No real-time visibility into slot availability</li>
+            <li>Slow email-based approval and status tracking</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:var(--accent);">
+          <h3>Our Motivation</h3>
+          <ul>
+            <li>Centralize all campus venues in one web portal</li>
+            <li>Enforce strict server-side conflict prevention</li>
+            <li>Provide instant slot availability for students &amp; faculty</li>
+            <li>Give admins one-click Approve / Reject control</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 3: OBJECTIVES & KEY FEATURES -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">Objectives &amp; Key Features</div>
+      <div class="slide-num">Slide 3 / 11</div>
+    </div>
+    <div class="slide-body">
+      <ul>
+        <li><strong>Role-Based Authentication:</strong> Student/Faculty registration &amp; login (<code>bcryptjs</code> + <code>express-session</code>) plus <code>.env</code> Admin login.</li>
+        <li><strong>Automatic Seeding:</strong> Seeds 4 default college resources on startup if the database is empty.</li>
+        <li><strong>Browse &amp; Filter:</strong> Search resources by keyword, type (Lab, Seminar Hall, Conference Room, Auditorium), and minimum capacity.</li>
+        <li><strong>Conflict-Free Slot Booking:</strong> Blocks duplicate <em>Pending</em> or <em>Approved</em> bookings with <code>HTTP 409</code>.</li>
+        <li><strong>Dual Dashboards:</strong> <em>My Bookings</em> (with Pending cancellation) &amp; <em>Admin Dashboard</em> (stats, Approve/Reject, Add/Delete resources).</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 4: SYSTEM ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">System Architecture &amp; Fallback MongoDB</div>
+      <div class="slide-num">Slide 4 / 11</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>3-Tier Architecture</h3>
+          <ul>
+            <li><strong>Frontend (<code>public/</code>):</strong> HTML5, CSS3, Vanilla JS Fetch API</li>
+            <li><strong>Backend (<code>server.js</code>):</strong> Node.js + Express.js REST API</li>
+            <li><strong>Session &amp; Security:</strong> <code>express-session</code> (<code>connect.sid</code>) + <code>bcryptjs</code></li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:var(--accent);">
+          <h3>Zero-Crash Database Fallback</h3>
+          <ul>
+            <li>Connects to <code>MONGODB_URI</code> (<code>127.0.0.1:27017</code>) with 3s timeout</li>
+            <li>If local MongoDB is unavailable, automatically starts <code>mongodb-memory-server</code></li>
+            <li>Seeds 4 default resources and boots on <code>http://localhost:3000</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 5: SEEDED RESOURCES -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">Seeded Campus Resources (4 Default Venues)</div>
+      <div class="slide-num">Slide 5 / 11</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="card">
+          <h3>1. AI &amp; ML Computer Lab</h3>
+          <p><strong>Type:</strong> Lab &bull; <strong>Capacity:</strong> 60<br /><strong>Facilities:</strong> Projector + High-Speed Wi-Fi</p>
+        </div>
+        <div class="card">
+          <h3>2. Main Seminar Hall</h3>
+          <p><strong>Type:</strong> Seminar Hall &bull; <strong>Capacity:</strong> 150<br /><strong>Facilities:</strong> Audio System + AC + Stage</p>
+        </div>
+        <div class="card">
+          <h3>3. Conference Room B</h3>
+          <p><strong>Type:</strong> Conference Room &bull; <strong>Capacity:</strong> 25<br /><strong>Facilities:</strong> Smart Board + Video Conferencing</p>
+        </div>
+        <div class="card">
+          <h3>4. Central Auditorium</h3>
+          <p><strong>Type:</strong> Auditorium &bull; <strong>Capacity:</strong> 400<br /><strong>Facilities:</strong> Full AV Setup + Green Room</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 6: CONFLICT PREVENTION & ADMIN WORKFLOW -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">Double-Booking Prevention &amp; Admin Workflow</div>
+      <div class="slide-num">Slide 6 / 11</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Server-Side Conflict Check</h3>
+          <ul>
+            <li>Time slots: Morning (9AM–12PM), Afternoon (1PM–4PM), Evening (4PM–7PM)</li>
+            <li><code>POST /api/bookings</code> queries <code>Booking.findOne()</code> for same <code>resource</code>, <code>date</code>, <code>timeSlot</code> with status <code>Pending</code> or <code>Approved</code></li>
+            <li>Duplicate request is blocked with <strong>HTTP 409 Conflict</strong></li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:var(--accent);">
+          <h3>Admin Approval Workflow</h3>
+          <ul>
+            <li>Admin logs in using <code>ADMIN_EMAIL</code> &amp; <code>ADMIN_PASSWORD</code> from <code>.env</code></li>
+            <li>Views all requests with user details, date, slot, and purpose</li>
+            <li>One-click <strong>Approve</strong> or <strong>Reject</strong> via <code>PATCH /api/admin/bookings/:id</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 7: DATABASE DESIGN -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">Database Design (Mongoose Schemas)</div>
+      <div class="slide-num">Slide 7 / 11</div>
+    </div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Collection</th>
+            <th>Key Fields</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>User</strong></td>
+            <td><code>name</code>, <code>email</code> (unique), <code>password</code> (hashed), <code>role</code> (student/faculty), <code>department</code></td>
+            <td>Stores registered student and faculty accounts</td>
+          </tr>
+          <tr>
+            <td><strong>Resource</strong></td>
+            <td><code>name</code>, <code>type</code>, <code>capacity</code>, <code>facilities</code>, <code>location</code></td>
+            <td>Stores campus labs, seminar halls, conference rooms, and auditoriums</td>
+          </tr>
+          <tr>
+            <td><strong>Booking</strong></td>
+            <td><code>user</code> (ref User), <code>resource</code> (ref Resource), <code>date</code>, <code>timeSlot</code>, <code>purpose</code>, <code>status</code></td>
+            <td>Tracks slot reservations (Pending, Approved, Rejected)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 8: UI HIGHLIGHTS -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">User &amp; Admin Portal Workflows / UI Highlights</div>
+      <div class="slide-num">Slide 8 / 11</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <ul>
+          <li><strong>Resource Catalog (<code>index.html</code>):</strong> Search &amp; filter cards + Booking Modal with live slot availability chips.</li>
+          <li><strong>Auth Portal (<code>login.html</code>):</strong> Clean tabbed Login &amp; Registration forms.</li>
+          <li><strong>User Dashboard (<code>dashboard.html</code>):</strong> Color-coded status badges + Cancel button for Pending requests.</li>
+          <li><strong>Admin Dashboard:</strong> 4 summary stat cards, Approve/Reject table, and Add/Delete resource form.</li>
+        </ul>
+        <div class="placeholder">
+          [SCREENSHOT_PLACEHOLDER]<br /><br />
+          Live UI Preview on <strong>http://localhost:3000</strong><br />
+          (Resource Catalog, Booking Modal &amp; Admin Dashboard)
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 9: END-TO-END TESTING -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">End-to-End Testing &amp; Verification (http://localhost:3000)</div>
+      <div class="slide-num">Slide 9 / 11</div>
+    </div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Test Case</th>
+            <th>Observed Result</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GET /api/resources</code> (4 seeded resources)</td><td><code>status=200</code>, <code>count=4</code></td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td><code>POST /api/auth/register</code> &amp; <code>POST /api/auth/login</code></td><td><code>status=201</code> / <code>200</code>, <code>connect.sid</code> issued</td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td><code>POST /api/bookings</code> (create) &amp; duplicate slot</td><td><code>status=201</code> (create), <code>status=409</code> (conflict)</td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td>Admin login, <code>GET /api/admin/bookings</code>, <code>PATCH</code> Approve</td><td><code>status=200</code> across all admin checks</td><td><span class="badge-pass">PASS</span></td></tr>
+          <tr><td><code>POST /api/resources</code> &amp; <code>DELETE /api/resources/:id</code></td><td><code>status=201</code> (add), <code>status=200</code> (cleanup)</td><td><span class="badge-pass">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 10: LIMITATIONS & FUTURE SCOPE -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title">Limitations &amp; Future Scope</div>
+      <div class="slide-num">Slide 10 / 11</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Current Limitations</h3>
+          <ul>
+            <li>In-memory MongoDB fallback does not persist data across server restarts</li>
+            <li>No automated email/SMS alerts on booking approval</li>
+            <li>Single-date slot booking only</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left-color:var(--accent);">
+          <h3>Future Scope</h3>
+          <ul>
+            <li>Nodemailer email notifications for status updates</li>
+            <li>Recurring semester-wise lab schedule bookings</li>
+            <li>CSV/PDF monthly utilization reports for HODs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>CampusResource &mdash; HIET Ghaziabad</span><span>CSE (AIML) 2026–27</span></div>
+  </section>
+
+  <!-- SLIDE 11: CONCLUSION & Q&A -->
+  <section class="slide title-slide">
+    <div>
+      <h1 style="font-size:2.1rem;margin-bottom:0.75rem;">Thank You &amp; Q&amp;A</h1>
+      <p class="subtitle">CampusResource – College Lab &amp; Seminar Hall Booking Portal</p>
+      <div class="title-box">
+        <strong>Live Local Demo:</strong> http://localhost:3000<br />
+        <strong>GitHub Repository:</strong> https://github.com/anchal-yaduvanshi2401/College-Lab-Seminar-Hall-Booking-Portal<br />
+        <strong>Team:</strong> Anchal Kumari (2502201530012) &amp; Shreya Gupta (2502201530078)<br />
+        <strong>Supervisor:</strong> Mr. Vikas Patel, Senior Associate and Head Instructor
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    function scrollSlide(dir) {
+      current = Math.max(0, Math.min(slides.length - 1, current + dir));
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') scrollSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') scrollSlide(-1);
+    });
+  </script>
+</body>
+</html>

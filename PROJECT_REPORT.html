@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini Project Report – CampusResource</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2.5cm 2.5cm 2.5cm 4cm;
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      max-width: 21cm;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+    .section-page {
+      page-break-before: always;
+      break-before: page;
+    }
+    .cover {
+      text-align: center;
+      border: 2px solid #000000;
+      padding: 2.5rem 2rem;
+      min-height: 24cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h1, h2, h3 {
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+    }
+    h1.chapter-title {
+      text-align: center;
+      font-size: 20pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+    }
+    h2.section-heading {
+      font-size: 14pt;
+      font-weight: bold;
+      margin-top: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+    h3.sub-heading {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+    p {
+      text-align: justify;
+      margin-bottom: 0.75rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0 1.1rem 0;
+      font-size: 12pt;
+      font-family: "Times New Roman", Times, serif;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    .table-caption {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+    .fig-caption {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 0.3rem;
+      margin-bottom: 1rem;
+    }
+    .diagram-box {
+      border: 1px solid #000000;
+      padding: 1rem;
+      background: #fafafa;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.35;
+    }
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 3rem;
+    }
+    .sig-col {
+      width: 45%;
+    }
+    .placeholder {
+      border: 1px dashed #000000;
+      padding: 2rem;
+      text-align: center;
+      background: #f9f9f9;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+    .abstract-text {
+      line-height: 1.25;
+    }
+    @media print {
+      body {
+        padding: 0;
+      }
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="background:#f2f2f2;padding:0.75rem 1rem;margin-bottom:1.5rem;border:1px solid #000000;font-size:11pt;">
+    <strong>Print / PDF Tip:</strong> Press Cmd + P (or Ctrl + P) and choose <strong>Save as PDF</strong> with Paper Size <strong>A4</strong>.
+  </div>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div>
+      <h1 style="font-size:22pt;font-weight:bold;margin-bottom:0.5rem;">MINI PROJECT REPORT</h1>
+      <p style="text-align:center;font-style:italic;">on</p>
+      <h2 style="font-size:18pt;font-weight:bold;margin:0.5rem 0 1rem 0;">CAMPUSRESOURCE – COLLEGE LAB &amp; SEMINAR HALL BOOKING PORTAL</h2>
+      <p style="text-align:center;font-style:italic;">Submitted in partial fulfilment of the requirements for the award of the degree of</p>
+      <h2 style="font-size:16pt;font-weight:bold;margin:0.4rem 0;">BACHELOR OF TECHNOLOGY</h2>
+      <p style="text-align:center;font-style:italic;">in</p>
+      <p style="text-align:center;font-weight:bold;font-size:13pt;">Computer Science and Engineering (AIML)</p>
+    </div>
+
+    <div style="margin:1.5rem 0;">
+      <p style="text-align:center;font-weight:bold;">Submitted By</p>
+      <table style="width:85%;margin:0.5rem auto;">
+        <tr>
+          <td style="border:none;"><strong>Name:</strong> Anchal Kumari</td>
+          <td style="border:none;"><strong>Roll No.:</strong> 2502201530012</td>
+        </tr>
+        <tr>
+          <td style="border:none;"><strong>Name:</strong> Shreya Gupta</td>
+          <td style="border:none;"><strong>Roll No.:</strong> 2502201530078</td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="margin:1rem 0;">
+      <p style="text-align:center;font-weight:bold;margin-bottom:0.2rem;">Under the Guidance of</p>
+      <p style="text-align:center;">Mr. Vikas Patel<br />Senior Associate and Head Instructor</p>
+    </div>
+
+    <div>
+      <p style="text-align:center;font-weight:bold;">
+        DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING<br />
+        Hi-Tech Institute of Engineering and Technology, Ghaziabad [U.P.]
+      </p>
+      <p style="text-align:center;font-size:12pt;">
+        Approved by AICTE and affiliated to Dr. A. P. J. Abdul Kalam Technical University, Lucknow, Uttar Pradesh<br />
+        <strong>Session 2026–27</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- DECLARATION -->
+  <div class="section-page">
+    <h1 class="chapter-title">CANDIDATE’S DECLARATION</h1>
+    <p>
+      We, <strong>Anchal Kumari</strong> and <strong>Shreya Gupta</strong>, hereby affirm that this report on the Mini Project titled
+      <strong>“CampusResource – College Lab &amp; Seminar Hall Booking Portal”</strong> is our original and independent work.
+      To the best of our knowledge and belief, it does not contain any material previously published by another individual,
+      nor does it include content that has been substantially accepted for the award of another degree or diploma by any
+      university or other institute of higher learning, except where proper acknowledgment has been provided within the text.
+    </p>
+    <p>
+      Furthermore, we confirm that this work has been carried out with academic integrity, adhering to the ethical guidelines
+      and standards of scholarly research. Any sources, references, or contributions from external entities have been
+      appropriately cited and acknowledged.
+    </p>
+    <p>
+      We take full responsibility for the accuracy and authenticity of the content herein and affirm that no portion of this
+      submission has been fabricated, plagiarized, or misrepresented.
+    </p>
+    <p>
+      By making this declaration, we acknowledge our commitment to academic honesty and pledge that this work reflects our
+      genuine effort and intellectual contribution.
+    </p>
+    <p><strong>Date:</strong> [DATE]<br /><strong>Place:</strong> Ghaziabad</p>
+    <p><strong>Group Members Name</strong></p>
+    <ol>
+      <li>Anchal Kumari &mdash; 2502201530012</li>
+      <li>Shreya Gupta &mdash; 2502201530078</li>
+    </ol>
+  </div>
+
+  <!-- CERTIFICATE -->
+  <div class="section-page">
+    <h1 class="chapter-title">CERTIFICATE</h1>
+    <p>
+      This is to certify that the report on the Mini Project titled <strong>“CampusResource – College Lab &amp; Seminar Hall Booking Portal”</strong>,
+      submitted by <strong>Anchal Kumari</strong> (Roll No. 2502201530012) and <strong>Shreya Gupta</strong> (Roll No. 2502201530078)
+      in partial fulfilment of the requirements for the degree of <strong>Bachelor of Technology</strong> in the
+      <strong>Department of Computer Science and Engineering (AIML)</strong> at <strong>Hi-Tech Institute of Engineering and Technology,
+      Ghaziabad (U.P.)</strong>, affiliated with <strong>Dr. A.P.J. Abdul Kalam Technical University, Uttar Pradesh, Lucknow</strong>
+      (approved by AICTE), is a record of the candidates’ original work conducted under my supervision.
+    </p>
+    <p>
+      The analysis and implementation carried out in this work demonstrate the candidates’ commitment to academic excellence
+      and technical proficiency. The work presented showcases problem-solving abilities and adherence to ethical practices.
+    </p>
+    <p>
+      The content presented in this report is authentic and, to the best of my knowledge, it has not been submitted for the
+      award of any other degree.
+    </p>
+    <p>Issued under my supervision.</p>
+    <p><strong>Date:</strong> [DATE]</p>
+
+    <div class="sig-row">
+      <div class="sig-col">
+        <strong>Signature of Supervisor</strong><br />
+        Mr. Vikas Patel<br />
+        Senior Associate and Head Instructor
+      </div>
+      <div class="sig-col">
+        <strong>Signature of HOD</strong><br />
+        ___________________________<br />
+        Head of Department, CSE
+      </div>
+    </div>
+  </div>
+
+  <!-- ACKNOWLEDGEMENT -->
+  <div class="section-page">
+    <h1 class="chapter-title">ACKNOWLEDGEMENT</h1>
+    <p>
+      With profound gratitude, we extend our heartfelt appreciation to our esteemed guide and supervisor,
+      <strong>Mr. Vikas Patel</strong> (Senior Associate and Head Instructor), for the invaluable guidance in planning and
+      executing this work in a timely manner. The unwavering confidence and dynamic leadership have been instrumental in
+      shaping our work. The support during challenging moments will be cherished always, and the insightful recommendations
+      throughout the course of this endeavour are deeply appreciated.
+    </p>
+    <p>
+      We would also like to express our sincere thanks to <strong>Shri Anand Prakash</strong> (Chairman),
+      <strong>Dr. Pankaj Mishra</strong> (Director), and the <strong>Head of Department</strong> (Department of Computer Science
+      and Engineering) at <strong>Hi-Tech Institute of Engineering and Technology, Ghaziabad (U.P.)</strong>, for their timely
+      assistance in facilitating our work. The cooperation and encouragement extended by the faculty members of our department
+      are gratefully acknowledged.
+    </p>
+    <p>
+      Furthermore, we recognize the contributions of the <strong>laboratory staff</strong> and <strong>administrative staff</strong>
+      of the department for their support and assistance.
+    </p>
+    <p><strong>Date:</strong> [DATE]</p>
+    <p><strong>Group Members Name</strong></p>
+    <ol>
+      <li>Anchal Kumari &mdash; 2502201530012</li>
+      <li>Shreya Gupta &mdash; 2502201530078</li>
+    </ol>
+  </div>
+
+  <!-- ABSTRACT -->
+  <div class="section-page">
+    <h1 class="chapter-title">ABSTRACT</h1>
+    <div class="abstract-text">
+      <p>
+        Managing shared academic infrastructure—such as computer laboratories, seminar halls, conference rooms, and
+        auditoriums—in an engineering college is frequently hindered by manual paper registers, fragmented spreadsheet
+        schedules, and email-based approvals. These traditional workflows often result in double bookings, delayed
+        confirmations, and poor visibility into real-time room availability. This mini project presents
+        <strong>CampusResource – College Lab &amp; Seminar Hall Booking Portal</strong>, a full-stack web application designed to
+        digitize and streamline campus facility reservations.
+      </p>
+      <p>
+        The system is built using <strong>Node.js</strong> and <strong>Express.js</strong> on the backend,
+        <strong>MongoDB</strong> with <strong>Mongoose</strong> for persistent data modeling (with an automatic
+        mongodb-memory-server fallback when a local MongoDB daemon is unavailable), and a responsive
+        <strong>HTML5, CSS3, and Vanilla JavaScript</strong> frontend. User authentication is secured with
+        <strong>bcryptjs</strong> password hashing and <strong>express-session</strong> cookies, while administrative access
+        is configured via environment variables (.env). Upon startup, the server automatically seeds four default
+        campus resources: <em>AI &amp; ML Computer Lab</em>, <em>Main Seminar Hall</em>, <em>Conference Room B</em>, and
+        <em>Central Auditorium</em>. Students and faculty can browse and filter resources by type, capacity, or keyword,
+        inspect live slot availability (<em>Morning 9AM–12PM</em>, <em>Afternoon 1PM–4PM</em>, <em>Evening 4PM–7PM</em>),
+        submit booking requests, and cancel pending requests. Server-side conflict prevention blocks duplicate bookings for
+        the same resource, date, and time slot whenever an active (<em>Pending</em> or <em>Approved</em>) booking already exists.
+      </p>
+      <p>
+        End-to-end verification on http://localhost:3000 confirmed all 10 core API workflows—including resource
+        seeding, registration, session login, conflict detection (HTTP 409), admin approval, and resource
+        management—pass reliably.
+      </p>
+      <p>
+        <strong>Keywords:</strong> Campus Resource Booking, Node.js, Express.js, MongoDB, Mongoose, Conflict Prevention,
+        Session Authentication, REST API
+      </p>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="section-page">
+    <h1 class="chapter-title">TABLE OF CONTENTS</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Chapter</th>
+          <th>Title</th>
+          <th style="text-align:center;">Page No.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td>Candidate's Declaration</td><td style="text-align:center;">ii</td></tr>
+        <tr><td></td><td>Certificate</td><td style="text-align:center;">iii</td></tr>
+        <tr><td></td><td>Acknowledgement</td><td style="text-align:center;">iv</td></tr>
+        <tr><td></td><td>Abstract</td><td style="text-align:center;">v</td></tr>
+        <tr><td></td><td>List of Figures</td><td style="text-align:center;">vii</td></tr>
+        <tr><td></td><td>List of Tables</td><td style="text-align:center;">vii</td></tr>
+        <tr><td></td><td>List of Abbreviations</td><td style="text-align:center;">viii</td></tr>
+        <tr><td><strong>1</strong></td><td><strong>Introduction</strong></td><td style="text-align:center;"><strong>1</strong></td></tr>
+        <tr><td>1.1</td><td>Background</td><td style="text-align:center;">1</td></tr>
+        <tr><td>1.2</td><td>Problem Statement</td><td style="text-align:center;">1</td></tr>
+        <tr><td>1.3</td><td>Objectives</td><td style="text-align:center;">1</td></tr>
+        <tr><td>1.4</td><td>Scope of the Project</td><td style="text-align:center;">2</td></tr>
+        <tr><td>1.5</td><td>Organisation of the Report</td><td style="text-align:center;">2</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Literature Review</strong></td><td style="text-align:center;"><strong>3</strong></td></tr>
+        <tr><td><strong>3</strong></td><td><strong>System Design and Methodology</strong></td><td style="text-align:center;"><strong>4</strong></td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Implementation</strong></td><td style="text-align:center;"><strong>6</strong></td></tr>
+        <tr><td><strong>5</strong></td><td><strong>Results and Discussion</strong></td><td style="text-align:center;"><strong>7</strong></td></tr>
+        <tr><td><strong>6</strong></td><td><strong>Conclusion and Future Scope</strong></td><td style="text-align:center;"><strong>8</strong></td></tr>
+        <tr><td></td><td><strong>References</strong></td><td style="text-align:center;"><strong>9</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LIST OF FIGURES & TABLES -->
+  <div class="section-page">
+    <h1 class="chapter-title">LIST OF FIGURES</h1>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:center;">Figure No.</th>
+          <th>Caption</th>
+          <th style="text-align:center;">Page No.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="text-align:center;">1</td><td>System architecture of CampusResource</td><td style="text-align:center;">4</td></tr>
+        <tr><td style="text-align:center;">2</td><td>Flowchart of the slot booking and conflict-check process</td><td style="text-align:center;">5</td></tr>
+        <tr><td style="text-align:center;">3</td><td>CampusResource UI screenshots ([SCREENSHOT_PLACEHOLDER])</td><td style="text-align:center;">7</td></tr>
+      </tbody>
+    </table>
+
+    <h1 class="chapter-title" style="margin-top:2rem;">LIST OF TABLES</h1>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:center;">Table No.</th>
+          <th>Title</th>
+          <th style="text-align:center;">Page No.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="text-align:center;">I</td><td>Comparison of existing campus booking methods</td><td style="text-align:center;">3</td></tr>
+        <tr><td style="text-align:center;">II</td><td>Structure of Mongoose collections (User, Resource, Booking)</td><td style="text-align:center;">5</td></tr>
+        <tr><td style="text-align:center;">III</td><td>Hardware and software requirements</td><td style="text-align:center;">5</td></tr>
+        <tr><td style="text-align:center;">IV</td><td>Work division among team members</td><td style="text-align:center;">6</td></tr>
+        <tr><td style="text-align:center;">V</td><td>End-to-end API verification results on http://localhost:3000</td><td style="text-align:center;">7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LIST OF ABBREVIATIONS -->
+  <div class="section-page">
+    <h1 class="chapter-title">LIST OF ABBREVIATIONS</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Abbreviation</th>
+          <th>Full Form</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>API</td><td>Application Programming Interface</td></tr>
+        <tr><td>CRUD</td><td>Create, Read, Update, Delete</td></tr>
+        <tr><td>CSS</td><td>Cascading Style Sheets</td></tr>
+        <tr><td>DB</td><td>Database</td></tr>
+        <tr><td>DOM</td><td>Document Object Model</td></tr>
+        <tr><td>ENV</td><td>Environment Variables</td></tr>
+        <tr><td>HTML</td><td>HyperText Markup Language</td></tr>
+        <tr><td>HTTP</td><td>HyperText Transfer Protocol</td></tr>
+        <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
+        <tr><td>ODM</td><td>Object Data Modeling</td></tr>
+        <tr><td>REST</td><td>Representational State Transfer</td></tr>
+        <tr><td>UI</td><td>User Interface</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <div class="section-page">
+    <h1 class="chapter-title">CHAPTER 1<br />INTRODUCTION</h1>
+    <h2 class="section-heading">1.1 Background</h2>
+    <p>
+      In engineering institutions, shared facilities such as computer laboratories, seminar halls, conference rooms, and
+      auditoriums are used daily for lectures, workshops, technical seminars, and student club events. Traditionally,
+      faculty and student coordinators book these venues by visiting the administrative office, filling out paper registers,
+      or sending emails. Checking whether a hall is free for a specific date and time slot requires manual cross-referencing,
+      which is slow and prone to human error.
+    </p>
+    <h2 class="section-heading">1.2 Problem Statement</h2>
+    <p>
+      Manual and spreadsheet-based room booking systems suffer from double bookings, lack of real-time availability
+      transparency, and slow approval tracking. There is a need for a unified, role-based web portal that enforces
+      conflict-free slot booking and provides dedicated dashboards for both applicants and administrators.
+    </p>
+    <h2 class="section-heading">1.3 Objectives</h2>
+    <ol>
+      <li>To build a responsive, college-themed web portal for browsing and searching campus labs, seminar halls, conference rooms, and auditoriums.</li>
+      <li>To implement secure user registration and login using bcryptjs password hashing and express-session cookies, alongside .env-configured administrator login.</li>
+      <li>To automatically seed four default college resources when the database is empty.</li>
+      <li>To enforce server-side conflict prevention so that duplicate bookings for the same resource, date, and time slot are rejected with HTTP 409.</li>
+      <li>To provide a <strong>My Bookings</strong> dashboard for users and an <strong>Admin Dashboard</strong> for summary statistics, one-click <em>Approve/Reject</em> actions, and resource management.</li>
+    </ol>
+    <h2 class="section-heading">1.4 Scope of the Project</h2>
+    <p>
+      CampusResource is designed for a single college campus with role-based access for Students, Faculty, and Administrators.
+      Backend logic is organized in server.js, with static frontend assets served from public/.
+    </p>
+    <h2 class="section-heading">1.5 Organisation of the Report</h2>
+    <p>
+      Chapter 2 reviews existing booking methods. Chapter 3 details system architecture, modules, flowchart, and Mongoose schemas.
+      Chapter 4 describes implementation and team work division. Chapter 5 presents end-to-end verification results. Chapter 6
+      concludes the report and lists future scope.
+    </p>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="section-page">
+    <h1 class="chapter-title">CHAPTER 2<br />LITERATURE REVIEW</h1>
+    <h2 class="section-heading">2.1 Traditional Campus Resource Booking Methods</h2>
+    <p>
+      Paper registers and physical logbooks cannot be searched remotely and offer no automated conflict detection. Shared
+      spreadsheets improve visibility but allow concurrent edits that overwrite reservations. Email-based requests create
+      administrative bottlenecks and lack live slot availability views.
+    </p>
+    <h2 class="section-heading">2.2 Web-Based Scheduling and Conflict Resolution</h2>
+    <p>
+      Centralized web applications using RESTful APIs [1] allow the client to query available slots for a given resource and
+      date before submitting a form, while the server performs an authoritative conflict check against active database records.
+    </p>
+    <h2 class="section-heading">2.3 Authentication and Session Management</h2>
+    <p>
+      Password hashing with bcryptjs [2] protects stored credentials, while express-session [3]
+      maintains server-side session state via httpOnly cookies (connect.sid).
+    </p>
+    <div class="table-caption">Table I: Comparison of existing campus booking methods</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Type</th>
+          <th>Advantages</th>
+          <th>Limitations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Paper Register</td><td>Manual</td><td>Zero setup cost</td><td>Slow, no remote access, double bookings</td></tr>
+        <tr><td>Shared Spreadsheet</td><td>Semi-digital</td><td>Easy to view</td><td>Concurrent edit conflicts, no role security</td></tr>
+        <tr><td>Email Requests</td><td>Manual Digital</td><td>Written audit trail</td><td>Delayed responses, no live availability</td></tr>
+        <tr><td><strong>CampusResource</strong></td><td><strong>Full-Stack Web</strong></td><td><strong>Live availability, 409 conflict block, role dashboards</strong></td><td><strong>Requires Node.js runtime</strong></td></tr>
+      </tbody>
+    </table>
+    <h2 class="section-heading">2.4 Research Gap</h2>
+    <p>
+      Many student-level prototypes rely on frontend-only mock data or omit server-side conflict checks. CampusResource
+      combines real MongoDB persistence, bcryptjs + express-session authentication, automatic
+      resource seeding, and strict server-side conflict prevention.
+    </p>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="section-page">
+    <h1 class="chapter-title">CHAPTER 3<br />SYSTEM DESIGN AND METHODOLOGY</h1>
+    <h2 class="section-heading">3.1 System Architecture</h2>
+    <p>
+      CampusResource follows a three-tier client–server architecture: Presentation Layer (public/), Application
+      Layer (server.js), and Data Layer (MongoDB / Mongoose with mongodb-memory-server fallback).
+    </p>
+    <div class="diagram-box">[Browser UI (index.html, login.html, dashboard.html)]
+                       |  HTTP / JSON + connect.sid cookie
+                       v
+        [Express.js Server (server.js)]
+         |-- Auth &amp; Session Middleware (bcryptjs, express-session)
+         |-- Resource &amp; Filter API (/api/resources)
+         |-- Booking &amp; Conflict Check API (/api/bookings)
+         |-- Admin Approval &amp; Stats API (/api/admin/bookings)
+                       |  Mongoose ODM
+                       v
+        [MongoDB (127.0.0.1:27017 or mongodb-memory-server)]</div>
+    <div class="fig-caption">Fig. 1: System architecture of CampusResource</div>
+
+    <h2 class="section-heading">3.2 Database Design (Mongoose Schemas)</h2>
+    <div class="table-caption">Table II: Structure of Mongoose collections (User, Resource, Booking)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Collection</th>
+          <th>Field</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>users</td><td>name, email, password, role, department</td><td>String / Enum</td><td>Registered student or faculty account</td></tr>
+        <tr><td>resources</td><td>name, type, capacity, facilities, location</td><td>String / Number</td><td>Campus lab, seminar hall, conference room, or auditorium</td></tr>
+        <tr><td>bookings</td><td>user, resource, date, timeSlot, purpose, status</td><td>ObjectId / String / Enum</td><td>Slot reservation with Pending, Approved, or Rejected status</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 4 -->
+  <div class="section-page">
+    <h1 class="chapter-title">CHAPTER 4<br />IMPLEMENTATION</h1>
+    <h2 class="section-heading">4.1 Tools and Technologies</h2>
+    <p>
+      The backend is implemented in server.js using Express.js and Mongoose, with dependencies in
+      package.json and environment configuration in .env.example.
+    </p>
+    <h2 class="section-heading">4.2 Slot Booking and Conflict Prevention</h2>
+    <p>
+      Before creating a booking, POST /api/bookings validates the time slot, rejects past dates, and checks
+      Booking.findOne({ resource, date, timeSlot, status: { $in: ['Pending', 'Approved'] } }). If a match
+      exists, the server returns HTTP 409 Conflict.
+    </p>
+    <h2 class="section-heading">4.3 Work Division among Team Members</h2>
+    <div class="table-caption">Table IV: Work division among team members</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Member</th>
+          <th>Roll No.</th>
+          <th>Contribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Anchal Kumari</td><td>2502201530012</td><td>Backend architecture (server.js), Mongoose schemas, authentication, conflict prevention, and API testing</td></tr>
+        <tr><td>Shreya Gupta</td><td>2502201530078</td><td>Frontend UI (index.html, login.html, dashboard.html, style.css, app.js), documentation, and report preparation</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 5 -->
+  <div class="section-page">
+    <h1 class="chapter-title">CHAPTER 5<br />RESULTS AND DISCUSSION</h1>
+    <h2 class="section-heading">5.1 Testing Setup</h2>
+    <p>
+      The application was started locally on http://localhost:3000 using Node.js with the automatic
+      mongodb-memory-server fallback. All 4 default college resources were seeded automatically on startup.
+    </p>
+    <div class="placeholder">[SCREENSHOT_PLACEHOLDER] &mdash; Fig. 3: CampusResource UI (Home, Booking Modal, and Admin Dashboard)</div>
+
+    <h2 class="section-heading">5.2 End-to-End Verification Results</h2>
+    <div class="table-caption">Table V: End-to-end API verification results on http://localhost:3000</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Endpoint / Test Case</th>
+          <th>Expected Outcome</th>
+          <th>Observed Result</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>GET /api/resources</td><td>Returns 4 seeded resources</td><td>status=200, count=4</td><td><strong>PASS</strong></td></tr>
+        <tr><td>2</td><td>POST /api/auth/register</td><td>Creates user account</td><td>status=201</td><td><strong>PASS</strong></td></tr>
+        <tr><td>3</td><td>POST /api/auth/login</td><td>Issues connect.sid cookie</td><td>status=200, cookie set</td><td><strong>PASS</strong></td></tr>
+        <tr><td>4</td><td>POST /api/bookings (create)</td><td>Creates Pending booking</td><td>status=201</td><td><strong>PASS</strong></td></tr>
+        <tr><td>5</td><td>POST /api/bookings (duplicate)</td><td>Rejects with conflict error</td><td>status=409</td><td><strong>PASS</strong></td></tr>
+        <tr><td>6</td><td>Admin POST /api/auth/login</td><td>Issues admin connect.sid</td><td>status=200, cookie set</td><td><strong>PASS</strong></td></tr>
+        <tr><td>7</td><td>GET /api/admin/bookings</td><td>Returns all bookings &amp; stats</td><td>status=200</td><td><strong>PASS</strong></td></tr>
+        <tr><td>8</td><td>PATCH /api/admin/bookings/:id</td><td>Approves pending booking</td><td>status=200</td><td><strong>PASS</strong></td></tr>
+        <tr><td>9</td><td>POST /api/resources</td><td>Adds new test resource</td><td>status=201</td><td><strong>PASS</strong></td></tr>
+        <tr><td>10</td><td>DELETE /api/resources/:id</td><td>Deletes test resource</td><td>status=200</td><td><strong>PASS</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHAPTER 6 -->
+  <div class="section-page">
+    <h1 class="chapter-title">CHAPTER 6<br />CONCLUSION AND FUTURE SCOPE</h1>
+    <h2 class="section-heading">6.1 Conclusion</h2>
+    <p>
+      <strong>CampusResource – College Lab &amp; Seminar Hall Booking Portal</strong> was successfully designed, implemented,
+      and verified. The portal provides real-time resource discovery, conflict-free slot booking, and streamlined
+      administrative approvals.
+    </p>
+    <h2 class="section-heading">6.2 Future Scope</h2>
+    <ul>
+      <li>Integrating automated email notifications when a booking is approved or rejected.</li>
+      <li>Adding recurring/multi-day booking support for semester-long lab schedules.</li>
+      <li>Exporting monthly resource utilization reports as CSV/PDF.</li>
+    </ul>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="section-page">
+    <h1 class="chapter-title">REFERENCES</h1>
+    <p>[1] R. T. Fielding, "Architectural Styles and the Design of Network-based Software Architectures," Ph.D. dissertation, University of California, Irvine, 2000.</p>
+    <p>[2] N. Provos and D. Mazières, "A Future-Adaptable Password Scheme," in <em>Proc. USENIX Annual Technical Conference</em>, 1999, pp. 81–91.</p>
+    <p>[3] OpenJS Foundation, "Express.js – Fast, unopinionated, minimalist web framework for Node.js," https://expressjs.com/</p>
+    <p>[4] MongoDB Inc., "Mongoose ODM v8 Documentation," https://mongoosejs.com/</p>
+    <p>[5] Expressjs, "express-session middleware," https://github.com/expressjs/session</p>
+  </div>
+</body>
+</html>

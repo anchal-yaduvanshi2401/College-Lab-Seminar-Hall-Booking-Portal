@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusResource – College Lab &amp; Seminar Hall Booking</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">CampusResource <span>Booking Portal</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="/" class="active">Resources</a>
+        <a href="/dashboard.html" id="navDashboard" style="display:none;">Dashboard</a>
+        <a href="/login.html" id="navLogin">Login / Register</a>
+        <span class="user-pill" id="navUser" style="display:none;"></span>
+        <button id="navLogout" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>College Lab &amp; Seminar Hall Booking Portal</h1>
+      <p>Browse campus labs, seminar halls, conference rooms, and auditoriums. Check real-time slot availability and submit your booking request.</p>
+    </section>
+
+    <div id="alertBox" class="alert"></div>
+
+    <section class="filter-bar">
+      <div class="form-group">
+        <label for="searchInput">Search Resources</label>
+        <input type="text" id="searchInput" placeholder="Search by name, facility, or location..." />
+      </div>
+      <div class="form-group">
+        <label for="typeFilter">Resource Type</label>
+        <select id="typeFilter">
+          <option value="All">All Types</option>
+          <option value="Lab">Lab</option>
+          <option value="Seminar Hall">Seminar Hall</option>
+          <option value="Conference Room">Conference Room</option>
+          <option value="Auditorium">Auditorium</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="capacityFilter">Min Capacity</label>
+        <input type="number" id="capacityFilter" min="0" placeholder="e.g. 50" />
+      </div>
+      <button class="btn btn-primary" id="filterBtn">Filter</button>
+    </section>
+
+    <section>
+      <h2 class="section-title">Available Campus Resources</h2>
+      <div id="resourcesGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalResourceName">Book Resource</h3>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <form id="bookingForm">
+        <input type="hidden" id="bookingResourceId" />
+        <div class="form-group">
+          <label for="bookingDate">Date</label>
+          <input type="date" id="bookingDate" required />
+        </div>
+        <div class="slot-status-list" id="slotAvailabilityBox"></div>
+        <div class="form-group">
+          <label for="bookingSlot">Time Slot</label>
+          <select id="bookingSlot" required>
+            <option value="Morning (9AM-12PM)">Morning (9AM-12PM)</option>
+            <option value="Afternoon (1PM-4PM)">Afternoon (1PM-4PM)</option>
+            <option value="Evening (4PM-7PM)">Evening (4PM-7PM)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bookingPurpose">Purpose</label>
+          <textarea id="bookingPurpose" rows="3" placeholder="e.g., AI Workshop, Department Seminar, Club Meeting" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Booking Request</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    CampusResource &copy; 2026 &mdash; College Lab &amp; Seminar Hall Booking Portal
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

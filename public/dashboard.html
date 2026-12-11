@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – CampusResource</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand">CampusResource <span>Booking Portal</span></a>
+      <div class="nav-links">
+        <a href="/">Resources</a>
+        <a href="/dashboard.html" class="active">Dashboard</a>
+        <span class="user-pill" id="navUser" style="display:none;"></span>
+        <button id="navLogout" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="alertBox" class="alert"></div>
+
+    <!-- User Dashboard -->
+    <section id="userDashboard" style="display:none;">
+      <h1 class="section-title">My Bookings</h1>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th>Date</th>
+              <th>Time Slot</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="myBookingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminDashboard" style="display:none;">
+      <h1 class="section-title">Admin Dashboard</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Resources</div>
+          <div class="stat-value" id="statResources">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Bookings</div>
+          <div class="stat-value" id="statBookings">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Requests</div>
+          <div class="stat-value" id="statPending">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Approved Bookings</div>
+          <div class="stat-value" id="statApproved">0</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">All Booking Requests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Resource</th>
+              <th>Date &amp; Slot</th>
+              <th>Purpose</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminBookingsBody"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">Manage Resources</h2>
+      <div class="card" style="margin-bottom:1.5rem;">
+        <h3 style="margin-bottom:0.5rem;">Add New Resource</h3>
+        <form id="addResourceForm" class="filter-bar" style="box-shadow:none; border:none; padding:0; margin-bottom:0;">
+          <div class="form-group">
+            <label for="resName">Resource Name</label>
+            <input type="text" id="resName" placeholder="e.g., Robotics Lab" required />
+          </div>
+          <div class="form-group">
+            <label for="resType">Type</label>
+            <select id="resType" required>
+              <option value="Lab">Lab</option>
+              <option value="Seminar Hall">Seminar Hall</option>
+              <option value="Conference Room">Conference Room</option>
+              <option value="Auditorium">Auditorium</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="resCapacity">Capacity</label>
+            <input type="number" id="resCapacity" min="1" placeholder="40" required />
+          </div>
+          <div class="form-group">
+            <label for="resFacilities">Facilities</label>
+            <input type="text" id="resFacilities" placeholder="Projector + AC" required />
+          </div>
+          <div class="form-group">
+            <label for="resLocation">Location</label>
+            <input type="text" id="resLocation" placeholder="Block C, 1st Floor" />
+          </div>
+          <button type="submit" class="btn btn-primary">Add Resource</button>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Capacity</th>
+              <th>Facilities</th>
+              <th>Location</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminResourcesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    CampusResource &copy; 2026 &mdash; College Lab &amp; Seminar Hall Booking Portal
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
